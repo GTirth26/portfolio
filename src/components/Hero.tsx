@@ -20,29 +20,47 @@ export const Hero: React.FC = () => {
   const activePhrase = phrases.length > 0 ? phrases[headlineIndex % phrases.length] : "FULL STACK DEVELOPER";
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden">
       {/* Subtle Ambient Background Gradients */}
       <div className="ambient-glow bg-emerald-500/10 w-[420px] h-[420px] top-1/4 -left-36" />
       <div className="ambient-glow bg-sky-500/10 w-[460px] h-[460px] top-1/3 -right-36" />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full relative z-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
-          {/* Left Column: Typography, Identity & CTAs (6 cols on lg) */}
+          {/* Left Column: Typography, Mobile Portrait, Identity & CTAs (6 cols on lg) */}
           <div className="lg:col-span-6 flex flex-col justify-center">
             
-            {/* Availability / Learning Status Badge */}
-            <motion.div
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/[0.08] border border-emerald-500/20 w-fit mb-5"
-            >
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="font-mono text-xs uppercase tracking-widest text-emerald-300 font-medium">
-                {portfolioData.personal.status}
-              </span>
-            </motion.div>
+            {/* Top Row on Mobile: Status + Compact Mobile Avatar */}
+            <div className="flex items-center justify-between gap-3 mb-5">
+              {/* Availability / Learning Status Badge */}
+              <motion.div
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/[0.08] border border-emerald-500/20 w-fit"
+              >
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-emerald-300 font-medium">
+                  {portfolioData.personal.status}
+                </span>
+              </motion.div>
+
+              {/* Mobile Portrait Avatar (Visible only on mobile/tablet screens < lg) */}
+              <div className="lg:hidden flex-shrink-0">
+                <div className="relative">
+                  <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-emerald-500/30 to-sky-500/20 blur-sm opacity-75" />
+                  <div className="relative w-16 h-20 xs:w-20 xs:h-24 rounded-xl overflow-hidden bg-black border-2 border-emerald-400/40 shadow-lg shadow-emerald-500/10">
+                    <img
+                      src={portfolioData.personal.profileImage}
+                      alt={portfolioData.personal.profileAlt}
+                      loading="eager"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
 
             {/* Name / Greeting */}
             <motion.div
@@ -68,7 +86,7 @@ export const Hero: React.FC = () => {
 
             {/* Dynamic Animated Keyword Banner (Reduced-Motion Aware) */}
             {phrases.length > 0 && (
-              <div className="min-h-[2.25rem] flex items-center mb-5 overflow-hidden">
+              <div className="min-h-[2.25rem] flex items-center mb-4 sm:mb-5 overflow-hidden">
                 {shouldReduceMotion ? (
                   <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-semibold tracking-wider text-emerald-400 uppercase bg-emerald-400/[0.06] border border-emerald-400/20 px-3 py-1.5 rounded-lg">
                     <Terminal className="w-3.5 h-3.5 text-emerald-400" />
@@ -97,7 +115,7 @@ export const Hero: React.FC = () => {
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: shouldReduceMotion ? 0 : 0.2 }}
-              className="text-secondary text-sm sm:text-base max-w-xl leading-relaxed mb-8 font-light"
+              className="text-secondary text-sm sm:text-base max-w-xl leading-relaxed mb-6 sm:mb-8 font-light"
             >
               {portfolioData.personal.shortBio}
             </motion.p>
@@ -107,7 +125,7 @@ export const Hero: React.FC = () => {
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: shouldReduceMotion ? 0 : 0.3 }}
-              className="flex flex-wrap items-center gap-3.5 mb-8"
+              className="flex flex-wrap items-center gap-3 sm:gap-3.5 mb-7 sm:mb-8"
             >
               <a
                 href="#projects"
@@ -154,7 +172,7 @@ export const Hero: React.FC = () => {
               </div>
             </motion.div>
 
-            {/* Authentic Focus Areas (Clean, Scan-friendly layout) */}
+            {/* Authentic Focus Areas */}
             <motion.div
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
@@ -175,18 +193,18 @@ export const Hero: React.FC = () => {
 
           </div>
 
-          {/* Right Column: Refined, Perfectly Balanced Profile Portrait Card (~12-15% reduced footprint on desktop) */}
-          <div className="lg:col-span-6 flex justify-center lg:justify-end w-full mt-4 lg:mt-0">
+          {/* Right Column: Full Cinematic Terminal Portrait Card (Visible on lg screens and up) */}
+          <div className="hidden lg:flex lg:col-span-6 justify-end w-full">
             <motion.div
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-[320px] xs:max-w-[350px] sm:max-w-[390px] lg:max-w-[400px] xl:max-w-[420px]"
+              className="relative w-full max-w-[390px] xl:max-w-[420px]"
             >
               {/* Subtle Refined Ambient Rim Glow */}
               <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-emerald-500/5 to-sky-500/10 blur-lg opacity-60 pointer-events-none" />
               
-              <div className="cinematic-card relative rounded-2xl p-3.5 sm:p-4 overflow-hidden w-full border border-emerald-500/25 hover:border-emerald-500/40 transition-all">
+              <div className="cinematic-card relative rounded-2xl p-4 overflow-hidden w-full border border-emerald-500/25 hover:border-emerald-500/40 transition-all">
                 
                 {/* Top Terminal Bar (DEVELOPER PROFILE) */}
                 <div className="flex items-center justify-between px-2.5 py-2 mb-3 border-b border-white/[0.06] text-xs font-mono text-muted">
@@ -204,7 +222,7 @@ export const Hero: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Profile Portrait Container (Aspect 4/5 preserving natural facial proportions, sharp focus) */}
+                {/* Profile Portrait Container (Full color natural portrait, zero grayscale/darkening overlay) */}
                 <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-black border border-emerald-500/25 shadow-inner">
                   <img
                     src={portfolioData.personal.profileImage}
@@ -212,11 +230,9 @@ export const Hero: React.FC = () => {
                     loading="eager"
                     className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.01]"
                   />
-                  {/* Subtle bottom gradient to blend naturally with card */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent pointer-events-none" />
                   
                   {/* Compact Floating Badges on the Image */}
-                  <div className="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-1.5 pointer-events-none">
+                  <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5 pointer-events-none">
                     <div className="px-2.5 py-1 rounded-md bg-black/85 backdrop-blur-md border border-emerald-500/30 text-[11px] font-mono text-white flex items-center gap-1.5 shadow-sm">
                       <Code2 className="w-3 h-3 text-emerald-400" />
                       <span>Full Stack Web & AI</span>
@@ -229,7 +245,7 @@ export const Hero: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Bottom Core Pillars (Compact, balanced) */}
+                {/* Bottom Core Pillars */}
                 <div className="mt-3 grid grid-cols-3 gap-2 pt-2.5 border-t border-white/[0.06] text-center">
                   <div className="p-1.5 rounded-lg bg-white/[0.02] border border-white/[0.04]">
                     <span className="text-[9px] font-mono text-muted uppercase block">Engineering</span>
