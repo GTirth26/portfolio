@@ -77,60 +77,82 @@ export const Technologies: React.FC = () => {
             description="Core tools, languages, frameworks, and security testing suites leveraged across software engineering and lab assessments."
           />
 
-          {/* Category Tabs */}
+          {/* Category Tabs with Animated Spring Effects */}
           <div className="flex flex-wrap gap-2 mb-8 md:mb-16">
             {categories.map((cat) => {
               const isSecurityTab = cat === "Cybersecurity & VAPT";
               const isActive = activeTab === cat;
               return (
-                <button
+                <motion.button
                   key={cat}
                   onClick={() => setActiveTab(cat)}
-                  className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                  className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 cursor-pointer ${
                     isActive
                       ? isSecurityTab
-                        ? "bg-emerald-400 text-black font-semibold shadow-md shadow-emerald-400/20"
-                        : "bg-white text-black font-semibold shadow-md shadow-white/5"
-                      : "bg-surface text-secondary hover:text-white border border-border hover:border-border-light"
+                        ? "bg-emerald-400 text-black font-semibold shadow-lg shadow-emerald-400/30 ring-2 ring-emerald-400/50"
+                        : "bg-white text-black font-semibold shadow-md shadow-white/10 ring-2 ring-white/50"
+                      : "bg-surface text-secondary hover:text-white border border-border hover:border-emerald-500/40"
                   }`}
                 >
                   {cat}
-                </button>
+                </motion.button>
               );
             })}
           </div>
         </div>
 
-        {/* Tech Grid */}
+        {/* Tech Grid with Staggered Entrance & Interactive Hover Animations */}
         <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-          <AnimatePresence>
-            {filteredTechnologies.map((tech) => {
+          <AnimatePresence mode="popLayout">
+            {filteredTechnologies.map((tech, index) => {
               const IconComponent = iconMap[tech.iconName] || Layers;
               const isSecurity = tech.category === "Cybersecurity & VAPT";
               return (
                 <motion.div
                   layout
                   key={tech.name}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.25 }}
-                  className={`cinematic-card rounded-xl p-4 flex flex-col justify-between group border ${
-                    isSecurity ? "border-emerald-500/20 hover:border-emerald-500/40" : "border-white/[0.07] hover:border-white/[0.18]"
+                  initial={{ opacity: 0, y: 20, scale: 0.92 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
+                  whileHover={{
+                    y: -5,
+                    scale: 1.02,
+                    transition: { type: "spring", stiffness: 350, damping: 20 },
+                  }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: (index % 8) * 0.05,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className={`cinematic-card rounded-xl p-4 flex flex-col justify-between group border cursor-default transition-all duration-300 ${
+                    isSecurity
+                      ? "border-emerald-500/20 hover:border-emerald-400/60 hover:shadow-lg hover:shadow-emerald-500/10"
+                      : "border-white/[0.07] hover:border-white/30 hover:shadow-lg hover:shadow-white/5"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <div className={`p-2.5 rounded-lg border transition-colors ${
-                      isSecurity
-                        ? "bg-emerald-500/[0.08] border-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/[0.15]"
-                        : "bg-white/[0.03] border-white/[0.06] text-secondary group-hover:text-white group-hover:bg-white/[0.06]"
-                    }`}>
-                      <IconComponent className="w-4 h-4" />
+                    <div
+                      className={`p-2.5 rounded-lg border transition-all duration-300 group-hover:scale-110 ${
+                        isSecurity
+                          ? "bg-emerald-500/[0.08] border-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/[0.2] group-hover:border-emerald-400/40"
+                          : "bg-white/[0.03] border-white/[0.06] text-secondary group-hover:text-white group-hover:bg-white/[0.08]"
+                      }`}
+                    >
+                      <IconComponent className="w-4 h-4 transition-transform duration-300 group-hover:rotate-6" />
                     </div>
                     {tech.level && (
-                      <span className={`text-[10px] font-mono uppercase tracking-widest ${
-                        isSecurity ? "text-emerald-400" : "text-muted group-hover:text-secondary"
-                      }`}>
+                      <span
+                        className={`text-[10px] font-mono uppercase tracking-widest transition-colors ${
+                          isSecurity
+                            ? "text-emerald-400 font-semibold"
+                            : "text-muted group-hover:text-secondary"
+                        }`}
+                      >
                         {tech.level}
                       </span>
                     )}
