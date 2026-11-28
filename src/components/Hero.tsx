@@ -233,13 +233,13 @@ export const Hero: React.FC = () => {
                   
                   {/* Compact Floating Badges on the Image */}
                   <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5 pointer-events-none">
-                    <div className="px-2.5 py-1 rounded-md bg-black/85 backdrop-blur-md border border-emerald-500/30 text-[11px] font-mono text-white flex items-center gap-1.5 shadow-sm">
+                    <div className="px-2.5 py-1 rounded-md bg-black/85 backdrop-blur-md border border-emerald-500/30 text-[11px] font-mono text-emerald-400 flex items-center gap-1.5 shadow-sm">
                       <Code2 className="w-3 h-3 text-emerald-400" />
                       <span>Full Stack Web & AI</span>
                     </div>
 
                     <div className="px-2.5 py-1 rounded-md bg-black/85 backdrop-blur-md border border-emerald-500/30 text-[11px] font-mono text-emerald-400 flex items-center gap-1 shadow-sm">
-                      <ShieldCheck className="w-3 h-3" />
+                      <ShieldCheck className="w-3 h-3 text-emerald-400" />
                       <span>VAPT Enthusiast</span>
                     </div>
                   </div>
@@ -247,17 +247,17 @@ export const Hero: React.FC = () => {
 
                 {/* Bottom Core Pillars */}
                 <div className="mt-3 grid grid-cols-3 gap-2 pt-2.5 border-t border-white/[0.06] text-center">
-                  <div className="p-1.5 rounded-lg bg-white/[0.02] border border-white/[0.04]">
-                    <span className="text-[9px] font-mono text-muted uppercase block">Engineering</span>
-                    <span className="text-[11px] font-mono text-secondary font-medium">React & Node.js</span>
+                  <div className="p-1.5 rounded-lg bg-emerald-500/[0.04] border border-emerald-500/20">
+                    <span className="text-[9px] font-mono text-white/80 uppercase block">Engineering</span>
+                    <span className="text-[11px] font-mono text-emerald-400 font-medium">React & Node.js</span>
                   </div>
-                  <div className="p-1.5 rounded-lg bg-white/[0.02] border border-white/[0.04]">
-                    <span className="text-[9px] font-mono text-muted uppercase block">Security Focus</span>
+                  <div className="p-1.5 rounded-lg bg-emerald-500/[0.04] border border-emerald-500/20">
+                    <span className="text-[9px] font-mono text-white/80 uppercase block">Security Focus</span>
                     <span className="text-[11px] font-mono text-emerald-400 font-medium">OWASP & VAPT</span>
                   </div>
-                  <div className="p-1.5 rounded-lg bg-white/[0.02] border border-white/[0.04]">
-                    <span className="text-[9px] font-mono text-muted uppercase block">Backend / APIs</span>
-                    <span className="text-[11px] font-mono text-secondary font-medium">PHP, Python, SQL</span>
+                  <div className="p-1.5 rounded-lg bg-emerald-500/[0.04] border border-emerald-500/20">
+                    <span className="text-[9px] font-mono text-white/80 uppercase block">Backend / APIs</span>
+                    <span className="text-[11px] font-mono text-emerald-400 font-medium">PHP, Python, SQL</span>
                   </div>
                 </div>
 

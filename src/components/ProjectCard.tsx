@@ -40,8 +40,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           </div>
         </div>
 
-        {/* Project Title */}
-        <h3 className="text-xl sm:text-2xl font-bold text-white uppercase tracking-tight mb-3 group-hover:text-emerald-300 transition-colors flex items-center justify-between">
+        {/* Project Title: Green font */}
+        <h3 className="text-xl sm:text-2xl font-bold text-emerald-400 uppercase tracking-tight mb-3 group-hover:text-emerald-300 transition-colors flex items-center justify-between">
           <span>{project.title}</span>
           {primaryUrl && (
             <a
@@ -49,15 +49,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View verified repository for ${project.title}`}
-              className="text-muted group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded"
+              className="text-emerald-400/80 group-hover:text-emerald-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded"
             >
               <ArrowUpRight className="w-5 h-5" />
             </a>
           )}
         </h3>
 
-        {/* Description */}
-        <p className="text-secondary text-sm sm:text-base leading-relaxed mb-6 font-light">
+        {/* Description: Clean White */}
+        <p className="text-white/90 text-sm sm:text-base leading-relaxed mb-6 font-light">
           {project.description}
         </p>
 

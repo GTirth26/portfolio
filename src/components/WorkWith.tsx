@@ -55,11 +55,11 @@ export const WorkWith: React.FC = () => {
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-bold text-white uppercase tracking-tight mb-3 group-hover:text-emerald-300 transition-colors">
+                  <h3 className="text-xl font-bold text-emerald-400 uppercase tracking-tight mb-3 group-hover:text-emerald-300 transition-colors">
                     {service.title}
                   </h3>
 
-                  <p className="text-secondary text-sm md:text-base leading-relaxed mb-6 font-light">
+                  <p className="text-white/90 text-sm md:text-base leading-relaxed mb-6 font-light">
                     {service.description}
                   </p>
                 </div>

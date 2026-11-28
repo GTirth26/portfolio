@@ -80,7 +80,6 @@ export const Technologies: React.FC = () => {
           {/* Category Tabs with Animated Spring Effects */}
           <div className="flex flex-wrap gap-2 mb-8 md:mb-16">
             {categories.map((cat) => {
-              const isSecurityTab = cat === "Cybersecurity & VAPT";
               const isActive = activeTab === cat;
               return (
                 <motion.button
@@ -91,9 +90,7 @@ export const Technologies: React.FC = () => {
                   transition={{ type: "spring", stiffness: 400, damping: 17 }}
                   className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 cursor-pointer ${
                     isActive
-                      ? isSecurityTab
-                        ? "bg-emerald-400 text-black font-semibold shadow-lg shadow-emerald-400/30 ring-2 ring-emerald-400/50"
-                        : "bg-white text-black font-semibold shadow-md shadow-white/10 ring-2 ring-white/50"
+                      ? "bg-emerald-400 text-black font-bold shadow-lg shadow-emerald-400/30 ring-2 ring-emerald-400/50"
                       : "bg-surface text-secondary hover:text-white border border-border hover:border-emerald-500/40"
                   }`}
                 >
@@ -131,9 +128,11 @@ export const Technologies: React.FC = () => {
                   className="cinematic-card rounded-xl p-4 flex flex-col justify-between group border border-emerald-500/20 hover:border-emerald-400/60 hover:shadow-lg hover:shadow-emerald-500/10 cursor-default transition-all duration-300"
                 >
                   <div className="flex items-center justify-between mb-3">
+                    {/* Tool Symbol / Icon: Vibrant Green */}
                     <div className="p-2.5 rounded-lg border bg-emerald-500/[0.08] border-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/[0.2] group-hover:border-emerald-400/40 group-hover:text-emerald-300 transition-all duration-300 group-hover:scale-110">
-                      <IconComponent className="w-4 h-4 transition-transform duration-300 group-hover:rotate-6" />
+                      <IconComponent className="w-4 h-4 transition-transform duration-300 group-hover:rotate-6 text-emerald-400" />
                     </div>
+                    {/* Level Badge: Green */}
                     {tech.level && (
                       <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-semibold px-2 py-0.5 rounded bg-emerald-500/[0.08] border border-emerald-500/20 transition-colors group-hover:text-emerald-300 group-hover:border-emerald-400/40">
                         {tech.level}
@@ -142,10 +141,12 @@ export const Technologies: React.FC = () => {
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-bold text-white tracking-tight group-hover:text-emerald-300 transition-colors">
+                    {/* Tool Name: Green font */}
+                    <h3 className="text-sm sm:text-base font-bold text-emerald-400 tracking-tight group-hover:text-emerald-300 transition-colors">
                       {tech.name}
                     </h3>
-                    <p className="text-[11px] font-mono text-muted group-hover:text-secondary transition-colors mt-0.5">
+                    {/* Details underneath: Crisp White */}
+                    <p className="text-xs font-mono text-white mt-1 font-medium tracking-wide">
                       {tech.category}
                     </p>
                   </div>
