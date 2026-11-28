@@ -34,19 +34,11 @@ export const WorkWith: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`cinematic-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between group border ${
-                  isLab
-                    ? "border-emerald-500/20 hover:border-emerald-500/40"
-                    : "border-white/[0.07] hover:border-white/[0.18]"
-                }`}
+                className="cinematic-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between group border border-emerald-500/20 hover:border-emerald-400/50 hover:shadow-lg hover:shadow-emerald-500/10 transition-all duration-300"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className={`p-3 rounded-xl border transition-all ${
-                      isLab
-                        ? "bg-emerald-500/[0.08] border-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/[0.15]"
-                        : "bg-white/[0.04] border-white/[0.08] text-white group-hover:scale-105"
-                    }`}>
+                    <div className="p-3 rounded-xl border bg-emerald-500/[0.08] border-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/[0.18] group-hover:border-emerald-400/40 group-hover:text-emerald-300 group-hover:scale-105 transition-all">
                       <IconComponent className="w-5 h-5" />
                     </div>
 
@@ -77,11 +69,7 @@ export const WorkWith: React.FC = () => {
                   {service.tags.map((tag) => (
                     <span
                       key={tag}
-                      className={`px-2.5 py-1 rounded-md text-[11px] font-mono tracking-wider border ${
-                        isLab
-                          ? "bg-emerald-500/[0.04] border-emerald-500/15 text-emerald-300/80"
-                          : "bg-white/[0.03] border-white/[0.06] text-muted"
-                      }`}
+                      className="px-2.5 py-1 rounded-md text-[11px] font-mono tracking-wider border bg-emerald-500/[0.04] border-emerald-500/15 text-emerald-300/80 group-hover:border-emerald-500/30 transition-colors"
                     >
                       {tag}
                     </span>

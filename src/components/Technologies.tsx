@@ -109,7 +109,6 @@ export const Technologies: React.FC = () => {
           <AnimatePresence mode="popLayout">
             {filteredTechnologies.map((tech, index) => {
               const IconComponent = iconMap[tech.iconName] || Layers;
-              const isSecurity = tech.category === "Cybersecurity & VAPT";
               return (
                 <motion.div
                   layout
@@ -129,30 +128,14 @@ export const Technologies: React.FC = () => {
                     delay: (index % 8) * 0.05,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className={`cinematic-card rounded-xl p-4 flex flex-col justify-between group border cursor-default transition-all duration-300 ${
-                    isSecurity
-                      ? "border-emerald-500/20 hover:border-emerald-400/60 hover:shadow-lg hover:shadow-emerald-500/10"
-                      : "border-white/[0.07] hover:border-white/30 hover:shadow-lg hover:shadow-white/5"
-                  }`}
+                  className="cinematic-card rounded-xl p-4 flex flex-col justify-between group border border-emerald-500/20 hover:border-emerald-400/60 hover:shadow-lg hover:shadow-emerald-500/10 cursor-default transition-all duration-300"
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <div
-                      className={`p-2.5 rounded-lg border transition-all duration-300 group-hover:scale-110 ${
-                        isSecurity
-                          ? "bg-emerald-500/[0.08] border-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/[0.2] group-hover:border-emerald-400/40"
-                          : "bg-white/[0.03] border-white/[0.06] text-secondary group-hover:text-white group-hover:bg-white/[0.08]"
-                      }`}
-                    >
+                    <div className="p-2.5 rounded-lg border bg-emerald-500/[0.08] border-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/[0.2] group-hover:border-emerald-400/40 group-hover:text-emerald-300 transition-all duration-300 group-hover:scale-110">
                       <IconComponent className="w-4 h-4 transition-transform duration-300 group-hover:rotate-6" />
                     </div>
                     {tech.level && (
-                      <span
-                        className={`text-[10px] font-mono uppercase tracking-widest transition-colors ${
-                          isSecurity
-                            ? "text-emerald-400 font-semibold"
-                            : "text-muted group-hover:text-secondary"
-                        }`}
-                      >
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-semibold px-2 py-0.5 rounded bg-emerald-500/[0.08] border border-emerald-500/20 transition-colors group-hover:text-emerald-300 group-hover:border-emerald-400/40">
                         {tech.level}
                       </span>
                     )}
@@ -162,7 +145,9 @@ export const Technologies: React.FC = () => {
                     <h3 className="text-sm font-bold text-white tracking-tight group-hover:text-emerald-300 transition-colors">
                       {tech.name}
                     </h3>
-                    <p className="text-[11px] font-mono text-muted mt-0.5">{tech.category}</p>
+                    <p className="text-[11px] font-mono text-muted group-hover:text-secondary transition-colors mt-0.5">
+                      {tech.category}
+                    </p>
                   </div>
                 </motion.div>
               );

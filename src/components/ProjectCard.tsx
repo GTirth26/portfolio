@@ -18,15 +18,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className={`cinematic-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between group relative overflow-hidden border ${
-        isSecurity ? "border-emerald-500/20 hover:border-emerald-500/40" : "border-white/[0.07] hover:border-white/[0.18]"
-      }`}
+      className="cinematic-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between group relative overflow-hidden border border-emerald-500/20 hover:border-emerald-400/50 hover:shadow-lg hover:shadow-emerald-500/10 transition-all duration-300"
     >
       {/* Top Meta Bar */}
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-4 border-b border-white/[0.06]">
           <div className="flex items-center gap-2">
-            <span className={`w-2 h-2 rounded-full ${isSecurity ? "bg-emerald-400 animate-pulse" : "bg-sky-400"}`} />
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="text-xs font-mono tracking-wider text-secondary uppercase">
               {project.category}
             </span>
@@ -34,11 +32,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
 
           <div className="flex items-center gap-3">
             {project.status && (
-              <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
-                isSecurity
-                  ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-                  : "bg-white/[0.04] text-secondary border-white/[0.08]"
-              }`}>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border bg-emerald-500/10 text-emerald-400 border-emerald-500/20 font-semibold">
                 {project.status}
               </span>
             )}
@@ -69,9 +63,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
 
         {/* Highlight Metric Badge */}
         {project.metrics && (
-          <div className="mb-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.06] text-xs font-mono text-secondary">
-            {isSecurity ? <Shield className="w-3.5 h-3.5 text-emerald-400" /> : <Sparkles className="w-3.5 h-3.5 text-sky-400" />}
-            <span className={isSecurity ? "text-emerald-300" : ""}>{project.metrics}</span>
+          <div className="mb-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/[0.06] border border-emerald-500/20 text-xs font-mono text-emerald-300">
+            {isSecurity ? <Shield className="w-3.5 h-3.5 text-emerald-400" /> : <Sparkles className="w-3.5 h-3.5 text-emerald-400" />}
+            <span>{project.metrics}</span>
           </div>
         )}
       </div>

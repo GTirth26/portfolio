@@ -124,9 +124,9 @@ export const ProfileSection: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-8 border-t border-white/[0.06]"
             >
-              <div className="p-4 rounded-xl bg-surface border border-border hover:border-white/20 transition-colors">
+              <div className="p-4 rounded-xl bg-surface border border-emerald-500/20 hover:border-emerald-500/40 transition-colors">
                 <div className="flex items-center gap-2 text-white font-mono text-xs font-semibold uppercase mb-1.5">
-                  <Code2 className="w-4 h-4 text-sky-400" />
+                  <Code2 className="w-4 h-4 text-emerald-400" />
                   <span>Full Stack Development</span>
                 </div>
                 <p className="text-xs text-secondary leading-relaxed">
