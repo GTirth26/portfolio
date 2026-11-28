@@ -1,3 +1,5 @@
+import profileImage from "../assets/profile.png";
+
 export interface Project {
   id: string;
   title: string;
@@ -52,7 +54,7 @@ export const portfolioData = {
       "I build web applications and AI-powered solutions while developing practical skills in cybersecurity, web application security, and vulnerability assessment.",
     longBio:
       "I am a developer focused on building robust, performant web applications and exploring offensive and defensive security principles. My practical experience spans modern full-stack web architectures (React, Next.js, Node.js, PHP, Laravel) combined with ongoing, hands-on laboratory security testing around the OWASP Top 10 vulnerabilities, network analysis, and secure coding practices.",
-    profileImage: "/images/profile.png",
+    profileImage: profileImage,
     profileAlt: "Tirth Gandhi, Full Stack Developer and Cybersecurity Enthusiast",
     stats: [
       { value: "Full Stack", label: "Web Applications" },
