@@ -13,12 +13,12 @@ export const Footer: React.FC = () => {
         
         {/* Left: Brand & Rights */}
         <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
-          <span className="text-white font-semibold uppercase tracking-wider">
+          <span className="text-white font-medium">
             {portfolioData.personal.name}
           </span>
-          <span className="hidden sm:inline text-white/20">|</span>
-          <span>Full Stack & Cybersecurity Portfolio</span>
-          <span className="hidden sm:inline text-white/20">|</span>
+          <span className="hidden sm:inline text-white/20">·</span>
+          <span>Full Stack Developer &amp; Security Enthusiast</span>
+          <span className="hidden sm:inline text-white/20">·</span>
           <span>© {new Date().getFullYear()}</span>
         </div>
 

@@ -100,34 +100,33 @@ export const ContactSection: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <SectionHeading
-          number="06"
-          tagline="GET IN TOUCH"
-          title="LET'S CONNECT & COLLABORATE"
-          description="Interested in discussing a software project, engineering role, or cybersecurity collaboration? Send a direct message."
+          tagline="Contact"
+          title="Get in Touch"
+          description="Interested in discussing a software project, engineering role, or security research? Send a direct message."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mt-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mt-10 md:mt-12 items-start">
           
-          {/* Left Column: Direct Channels & SLA (5 cols) */}
+          {/* Left Column: Direct Channels & Info (5 cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-5 cinematic-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-emerald-500/20"
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-5 cinematic-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between border border-white/[0.08] hover:border-emerald-500/30 transition-colors"
           >
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/20 text-emerald-400 text-xs font-mono mb-6">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>CHANNELS MONITORED</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/20 text-emerald-400 text-xs font-mono mb-5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span>Available for inquiries</span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-bold text-white uppercase tracking-tight mb-4">
+              <h3 className="text-xl font-bold text-white mb-3">
                 Direct Contact
               </h3>
 
-              <p className="text-secondary text-sm leading-relaxed mb-8 font-light">
-                Feel free to reach out directly via email, phone, or LinkedIn regarding software engineering roles, web applications, or security testing inquiries.
+              <p className="text-secondary text-sm leading-relaxed mb-6 font-light">
+                Feel free to reach out directly via email, phone, or LinkedIn regarding full-stack web roles, development projects, or security testing inquiries.
               </p>
 
               {/* Direct Channel Cards */}

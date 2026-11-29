@@ -35,18 +35,18 @@ export const Navbar: React.FC = () => {
         {/* Brand / Name */}
         <a
           href="#"
-          className="flex items-center gap-2 group text-white font-mono text-sm tracking-wider font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-md"
+          className="flex items-center gap-2 group text-white font-mono text-sm tracking-wide font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-md"
           aria-label="Tirth Gandhi - Back to top"
         >
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="group-hover:text-emerald-400 transition-colors uppercase">
+          <span className="group-hover:text-emerald-400 transition-colors">
             {portfolioData.personal.name}
           </span>
         </a>
 
         {/* Desktop Nav Links */}
         <nav
-          className="hidden md:flex items-center gap-8 text-xs font-mono tracking-widest uppercase text-secondary"
+          className="hidden md:flex items-center gap-8 text-xs font-mono tracking-wider text-secondary"
           aria-label="Main Navigation"
         >
           {navLinks.map((link) => (
@@ -64,9 +64,9 @@ export const Navbar: React.FC = () => {
         <div className="hidden md:flex items-center gap-4">
           <a
             href="#contact"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono font-medium tracking-wider uppercase bg-white text-black hover:bg-white/90 hover:shadow-emerald-500/10 transition-all hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono font-medium bg-white text-black hover:bg-emerald-400 hover:text-black transition-all hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
-            <span>Let's Talk</span>
+            <span>Contact</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>

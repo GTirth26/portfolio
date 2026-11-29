@@ -69,28 +69,27 @@ export const Technologies: React.FC = () => {
   return (
     <section id="skills" className="py-24 relative border-t border-white/[0.06] scroll-mt-12">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-14">
           <SectionHeading
-            number="02"
-            tagline="TECHNICAL ARSENAL & TOOLING"
-            title="TECHNOLOGIES & SKILLS"
-            description="Core tools, languages, frameworks, and security testing suites leveraged across software engineering and lab assessments."
+            tagline="Stack & Tools"
+            title="Technologies & Skills"
+            description="Languages, frameworks, databases, and security suites I work with."
           />
 
           {/* Category Tabs with Animated Spring Effects */}
-          <div className="flex flex-wrap gap-2 mb-8 md:mb-16">
+          <div className="flex flex-wrap gap-2 mb-6 md:mb-14">
             {categories.map((cat) => {
               const isActive = activeTab === cat;
               return (
                 <motion.button
                   key={cat}
                   onClick={() => setActiveTab(cat)}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
                   transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                  className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 cursor-pointer ${
+                  className={`px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full text-xs font-mono tracking-wide transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 cursor-pointer ${
                     isActive
-                      ? "bg-emerald-400 text-black font-bold shadow-lg shadow-emerald-400/30 ring-2 ring-emerald-400/50"
+                      ? "bg-emerald-400 text-black font-semibold shadow-md shadow-emerald-400/20"
                       : "bg-surface text-secondary hover:text-white border border-border hover:border-emerald-500/40"
                   }`}
                 >
