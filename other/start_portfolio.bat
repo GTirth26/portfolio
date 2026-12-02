@@ -7,10 +7,10 @@ echo          LAUNCHING GANDHI TIRTH PORTFOLIO
 echo =======================================================
 echo.
 
-cd /d "%~dp0"
+cd /d "%~dp0..\frontend"
 
 echo [1/2] Starting Vite Dev Server on Port 5173...
-start "PORTFOLIO-VITE" /d "%~dp0" cmd /k npm run dev
+start "PORTFOLIO-VITE" /d "%~dp0..\frontend" cmd /k npm run dev
 
 echo [2/2] Waiting for server to initialize...
 ping 127.0.0.1 -n 3 >nul
